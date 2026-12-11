@@ -1,0 +1,26 @@
+[project]
+name = "release-monitor"
+version = "0.1.0"
+description = "Monitor GitHub repository releases and send Telegram notifications"
+readme = "README.md"
+authors = [
+    { name = "vl-automation", email = "257144985+vl-automation@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "httpx>=0.29.0",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+release-monitor = "release_monitor:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
